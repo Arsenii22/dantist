@@ -238,25 +238,58 @@ bookingButton.disabled = false;
 // ---------- сравнение результата ----------
 const approvedResultPairs = [];
 
-if (approvedResultPairs.length) {
+function renderResults(previewResults) {
   const results = $("#results");
-  const comparisons = $(".results__grid", results);
+  const comparisons = $("#results-slides");
   const template = $("#comparison-template");
+  const pairs = previewResults ? Array(3).fill(null) : approvedResultPairs;
 
-  approvedResultPairs.forEach(({ before, after }, index) => {
+  if (previewResults) {
+    $("#results-caption").textContent = "Предпросмотр. Здесь появятся фотографии до и после профессиональной гигиены.";
+  }
+
+  pairs.forEach((pair, index) => {
     const card = template.content.cloneNode(true);
     const comparison = $(".comparison", card);
     const range = $(".comparison__range", card);
-    $(".comparison__before", card).src = before;
-    $(".comparison__after", card).src = after;
-    range.setAttribute("aria-label", `Сравнить снимки до и после, случай ${index + 1}`);
+
+    if (pair) {
+      for (const [side, alt] of [["before", "до"], ["after", "после"]]) {
+        const panel = $(`.comparison__${side}`, card);
+        const photo = document.createElement("img");
+        photo.className = `comparison__photo comparison__${side}`;
+        photo.alt = `Зубы ${alt} профессиональной гигиены`;
+        photo.loading = "lazy";
+        photo.decoding = "async";
+        photo.src = pair[side];
+        panel.replaceWith(photo);
+      }
+    }
+    range.setAttribute("aria-label", `Сравнить до и после, случай ${index + 1}`);
 
     const update = () => {
       const beforePercent = range.valueAsNumber;
       comparison.style.setProperty("--split", `${beforePercent}%`);
-      range.setAttribute("aria-valuetext", `До: ${beforePercent} %, после: ${100 - beforePercent} %`);
+      const rounded = Math.round(beforePercent);
+      range.setAttribute("aria-valuetext", `До: ${rounded} %, после: ${100 - rounded} %`);
     };
 
+    const moveDivider = event => {
+      const { left, width } = comparison.getBoundingClientRect();
+      range.valueAsNumber = Math.max(0, Math.min(100, (event.clientX - left) / width * 100));
+      update();
+    };
+
+    range.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      event.preventDefault();
+      range.focus({ preventScroll: true });
+      range.setPointerCapture(event.pointerId);
+      moveDivider(event);
+    });
+    range.addEventListener("pointermove", event => {
+      if (range.hasPointerCapture(event.pointerId)) moveDivider(event);
+    });
     range.addEventListener("input", update);
     update();
     comparisons.append(card);
@@ -265,13 +298,101 @@ if (approvedResultPairs.length) {
   results.hidden = false;
 }
 
+const localPreview = location.protocol === "file:" ||
+  ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+
+if (approvedResultPairs.length || localPreview) {
+  renderResults(!approvedResultPairs.length);
+}
+
+// ---------- галереи ----------
+$$("[data-carousel]").forEach(carousel => {
+  const track = $("[data-slides]", carousel);
+  const slides = Array.from(track.children);
+  if (slides.length < 2) return;
+
+  const controls = $("[data-carousel-controls]", carousel);
+  const position = $("[data-position]", controls);
+  const depth = carousel.hasAttribute("data-depth-carousel");
+  let current = 0;
+
+  const show = index => {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      if (!depth) {
+        slide.hidden = i !== current;
+        return;
+      }
+      const distance = (i - current + slides.length) % slides.length;
+      const offset = distance > slides.length / 2 ? distance - slides.length : distance;
+      slide.dataset.offset = offset;
+      slide.style.setProperty("--offset", offset);
+      slide.setAttribute("aria-hidden", String(offset !== 0));
+    });
+    position.textContent = `${current + 1} / ${slides.length}`;
+  };
+
+  $("[data-prev]", controls).addEventListener("click", () => show(current - 1));
+  $("[data-next]", controls).addEventListener("click", () => show(current + 1));
+  show(0);
+  if (depth) {
+    track.dataset.ready = "";
+    slides.forEach(slide => { slide.hidden = false; });
+    carousel.addEventListener("keydown", event => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      show(current + (event.key === "ArrowRight" ? 1 : -1));
+    });
+  }
+  controls.hidden = false;
+
+  let touchStart;
+  track.addEventListener("pointerdown", event => {
+    if (event.isPrimary && event.pointerType === "touch") touchStart = event;
+  });
+  track.addEventListener("pointercancel", () => { touchStart = null; });
+  track.addEventListener("pointerup", event => {
+    if (touchStart?.pointerId !== event.pointerId) return;
+    const horizontal = event.clientX - touchStart.clientX;
+    const vertical = event.clientY - touchStart.clientY;
+    touchStart = null;
+    if (Math.abs(horizontal) > 40 && Math.abs(horizontal) > Math.abs(vertical)) {
+      show(current + (horizontal < 0 ? 1 : -1));
+    }
+  });
+});
+
+// ---------- движение первого экрана ----------
+const hero = $(".hero");
+const heroMedia = $(".hero__media", hero);
+const heroMotion = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+
+function resetHeroMotion() {
+  for (const property of ["--hero-tilt-x", "--hero-tilt-y", "--hero-shift-x", "--hero-shift-y"]) {
+    heroMedia.style.removeProperty(property);
+  }
+}
+
+hero.addEventListener("pointermove", event => {
+  if (!heroMotion.matches || event.pointerType !== "mouse") return;
+  const { left, top, width, height } = hero.getBoundingClientRect();
+  const x = (event.clientX - left) / width - .5;
+  const y = (event.clientY - top) / height - .5;
+  heroMedia.style.setProperty("--hero-tilt-x", `${-y * 7}deg`);
+  heroMedia.style.setProperty("--hero-tilt-y", `${x * 8}deg`);
+  heroMedia.style.setProperty("--hero-shift-x", `${x * 22}px`);
+  heroMedia.style.setProperty("--hero-shift-y", `${y * 18}px`);
+});
+hero.addEventListener("pointerleave", resetHeroMotion);
+heroMotion.addEventListener("change", resetHeroMotion);
+
 // ---------- появление блоков ----------
 const io = "IntersectionObserver" in window && new IntersectionObserver(es => es.forEach(en => {
   if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
 }), { threshold: .12 });
-if (io) $$(".sec__title, .sec__sub, .step, .clinic__photo, .clinic__points li, .lead__card, .faq details").forEach((el, k) => {
+if (io) $$(".sec__title, .sec__sub, .lead__card").forEach((el, k) => {
   el.classList.add("reveal"); el.style.transitionDelay = (k % 3) * 80 + "ms"; io.observe(el);
 });
 
 $("[data-year]").textContent = new Date().getFullYear();
-startAnalytics();
+if (location.protocol !== "file:") startAnalytics();

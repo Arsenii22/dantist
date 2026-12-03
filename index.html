@@ -19,6 +19,7 @@
     <nav class="nav" id="site-nav" aria-label="Разделы">
       <a href="#hygiene-steps">7 этапов</a>
       <a href="#about">О клинике</a>
+      <a href="#hygiene-specialist">Специалисты</a>
       <a href="#price">Стоимость</a>
       <a href="#faq">Вопросы</a>
       <a class="nav__booking" href="#hygiene-booking">Записаться на чистку</a>
@@ -36,22 +37,28 @@
     <div class="hero__text">
       <p class="eyebrow">Стоматология «Эльбрус» · Красноярск</p>
       <h1>Профессиональная гигиена <span>в&nbsp;7&nbsp;этапов</span></h1>
-      <p class="hero__lead">Удаляем зубной камень и налёт, показываем результат до и после чистки.</p>
+      <p class="hero__lead">Удаляем зубной камень, налёт и поверхностную пигментацию. Показываем результат на фото до и после чистки.</p>
       <p class="price-value">
         <strong>5&nbsp;500&nbsp;₽</strong>
         <del aria-label="Прежняя цена 7 200 рублей">7&nbsp;200&nbsp;₽</del>
       </p>
-      <p class="hero__duration">До 60 минут в зависимости от состояния зубов и дёсен</p>
+      <p class="hero__duration">До 60 минут. Фактическое время зависит от состояния полости рта.</p>
       <div class="hero__actions">
         <a class="btn btn--lg" href="#hygiene-booking">Записаться на чистку</a>
         <a class="btn btn--lg btn--outline" href="#hygiene-steps">Узнать, что входит в 7 этапов</a>
       </div>
+      <p class="hero__notice">Есть противопоказания. Необходима консультация специалиста.</p>
     </div>
-    <img class="hero__photo" src="img/clinic-interior.jpg"
-      srcset="img/clinic-interior-480.webp 480w, img/clinic-interior-800.webp 800w, img/clinic-interior-1200.webp 1200w"
-      sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 980px) calc(50vw - 32px), (max-width: 1280px) calc(50vw - 46px), 594px"
-      width="1200" height="799" alt="Кабинет стоматологии «Эльбрус»" fetchpriority="high">
-    <p class="hero__notice">Есть противопоказания. Необходима консультация специалиста.</p>
+    <div class="hero__media">
+      <div class="hero__frame">
+        <img class="hero__photo" src="img/hero-smile-768.webp"
+          srcset="img/hero-smile-480.webp 480w, img/hero-smile-768.webp 768w, img/hero-smile-1120.webp 1120w"
+          sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 44vw, 555px"
+          width="1120" height="1400" alt="Улыбающийся мужчина в стоматологическом кресле" fetchpriority="high">
+      </div>
+      <div class="hero__badge hero__badge--top"><strong>10+ лет</strong><span>опыта врачей</span></div>
+      <div class="hero__badge hero__badge--bottom"><strong>8000+</strong><span>проведённых имплантаций</span></div>
+    </div>
   </div>
 </section>
 
@@ -60,81 +67,222 @@
   <div class="wrap">
     <h2 class="sec__title" id="symptoms-title">Узнаёте себя?</h2>
     <p class="sec__sub">Когда пора записаться на профессиональную гигиену?</p>
-    <ul class="steps hygiene-cards hygiene-cards--four">
-      <li class="step"><h3>Зубной налёт</h3><p>Даже при ежедневной чистке в труднодоступных местах могут оставаться отложения.</p></li>
-      <li class="step"><h3>Потемнение зубов</h3><p>Кофе, чай, табак и пищевые красители оставляют пигментированный налёт.</p></li>
-      <li class="step"><h3>Кровоточивость дёсен</h3><p>Может быть признаком воспаления, требующего осмотра стоматолога.</p></li>
-      <li class="step"><h3>Зубной камень</h3><p>Твёрдые отложения, которые невозможно полностью удалить обычной щёткой.</p></li>
+    <ul class="steps hygiene-cards" role="list">
+      <li class="step">
+        <div class="photo-placeholder hygiene-cards__photo">Фото налёта у линии дёсен</div>
+        <h3>Зубной налёт</h3>
+        <p>Даже при ежедневной чистке в труднодоступных местах могут оставаться отложения.</p>
+      </li>
+      <li class="step">
+        <div class="photo-placeholder hygiene-cards__photo">Фото поверхностной пигментации</div>
+        <h3>Потемнение зубов</h3>
+        <p>Кофе, чай, табак и пищевые красители оставляют пигментированный налёт.</p>
+      </li>
+      <li class="step">
+        <div class="photo-placeholder hygiene-cards__photo">Фото дёсен при кровоточивости</div>
+        <h3>Кровоточивость дёсен</h3>
+        <p>Может быть признаком воспаления, требующего осмотра стоматолога.</p>
+      </li>
+      <li class="step">
+        <div class="photo-placeholder hygiene-cards__photo">Фото твёрдых отложений</div>
+        <h3>Зубной камень</h3>
+        <p>Твёрдые отложения, которые невозможно полностью удалить обычной щёткой.</p>
+      </li>
     </ul>
-    <p class="sec__sub">Щётка и паста помогают ухаживать за зубами ежедневно. Профессиональная гигиена позволяет снять плотный налёт в труднодоступных местах и оценить состояние зубов и дёсен.</p>
-    <a class="btn btn--lg section-action" href="#hygiene-booking">Хочу чистые зубы</a>
+    <div class="symptoms__action">
+      <p>Чистите зубы каждый день. Плотные отложения и участки, до которых сложно добраться щёткой, стоит показать стоматологу.</p>
+      <a class="btn btn--lg" href="#hygiene-booking">Хочу чистые зубы</a>
+    </div>
   </div>
 </section>
 
-<section class="sec section--sky" id="benefits" aria-labelledby="benefits-title">
-  <div class="wrap">
-    <h2 class="sec__title" id="benefits-title">Что получает пациент</h2>
-    <ul class="steps hygiene-cards">
-      <li class="step"><h3>Зубы выглядят чище</h3><p>Удаляем поверхностный пигментированный налёт, возвращая зубам их естественный цвет.</p></li>
-      <li class="step"><h3>Забота о здоровье дёсен</h3><p>Удаление зубных отложений помогает снизить один из факторов воспаления дёсен.</p></li>
-      <li class="step"><h3>Комфорт и ощущение чистоты</h3><p>После полировки поверхность зубов становится более гладкой.</p></li>
-      <li class="step"><h3>Видимый результат</h3><p>Фотографии до и после помогают увидеть изменения и оценить состояние полости рта.</p></li>
-      <li class="step"><h3>Понимание домашнего ухода</h3><p>Подберём подходящие средства гигиены и покажем, как правильно ими пользоваться.</p></li>
+<section class="sec section--beige benefits" id="benefits" aria-labelledby="benefits-title">
+  <div class="wrap benefits__layout">
+    <div>
+      <h2 class="sec__title" id="benefits-title">Что получает пациент</h2>
+      <p class="sec__sub">Почему стоит сделать профессиональную чистку?</p>
+    </div>
+    <ul class="benefits__list" role="list">
+      <li><h3>Зубы выглядят чище</h3><p>Удаляем поверхностный пигментированный налёт, возвращая зубам их естественный цвет.</p></li>
+      <li><h3>Забота о здоровье дёсен</h3><p>Удаление зубных отложений помогает снизить один из факторов, связанных с воспалением дёсен.</p></li>
+      <li><h3>Комфорт и ощущение чистоты</h3><p>После полировки поверхность зубов становится более гладкой.</p></li>
+      <li><h3>Видимый результат</h3><p>Фотографии до и после помогают увидеть изменения и оценить состояние полости рта.</p></li>
+      <li><h3>Понимание, как ухаживать за зубами</h3><p>Подберём подходящие средства домашней гигиены и покажем, как правильно ими пользоваться.</p></li>
     </ul>
   </div>
 </section>
 
 <section class="sec hygiene-steps" id="hygiene-steps" aria-labelledby="hygiene-steps-title">
   <div class="wrap">
-    <h2 class="sec__title" id="hygiene-steps-title">Семь этапов профессиональной гигиены</h2>
-    <p class="sec__sub">Комплексный уход за зубами за один визит. Объём процедуры врач определяет после осмотра.</p>
-    <ol class="steps hygiene-cards">
-      <li class="step"><h3>Осмотр и диагностика</h3><p>Врач оценивает состояние зубов и дёсен. Индикатор налёта показывает участки, которым нужно особое внимание.</p></li>
-      <li class="step"><h3>Фотопротокол</h3><p>Делаем фотографии до и после чистки, чтобы вы могли сравнить состояние зубов.</p></li>
-      <li class="step"><h3>Ультразвуковая чистка</h3><p>Удаляем зубной камень, в том числе в труднодоступных участках.</p></li>
-      <li class="step"><h3>Air Flow</h3><p>Смесью воздуха, воды и специального порошка удаляем мягкий налёт и пигментацию от кофе, чая, табака и продуктов питания.</p></li>
-      <li class="step"><h3>Полировка зубов</h3><p>Делаем поверхность зубов более гладкой, чтобы на ней меньше задерживался налёт.</p></li>
-      <li class="step"><h3>Минерализация эмали</h3><p>По показаниям наносим специальный состав для дополнительного ухода за эмалью.</p></li>
-      <li class="step"><h3>Индивидуальный урок гигиены</h3><p>Покажем, как чистить зубы, и подберём щётку, пасту и дополнительные средства ухода с учётом ваших особенностей.</p></li>
-    </ol>
-    <a class="btn btn--lg section-action" href="#hygiene-booking">Записаться на чистку</a>
+    <div class="journey__intro">
+      <h2 class="sec__title" id="hygiene-steps-title">Семь этапов профессиональной гигиены</h2>
+      <p class="sec__sub">Комплексный уход за зубами за один визит. Объём процедуры врач определяет после осмотра.</p>
+    </div>
+    <div class="journey__groups">
+      <div class="journey__group">
+        <div class="photo-placeholder journey__photo">Фото индикации налёта</div>
+        <h3 class="journey__phase">Подготовка</h3>
+        <ol class="steps journey" role="list">
+          <li class="step">
+            <span class="journey__number" aria-hidden="true">01</span>
+            <div class="journey__copy"><h4>Осмотр и диагностика</h4><p>Врач оценивает состояние зубов и дёсен. Индикатор налёта показывает участки, которым нужно особое внимание.</p></div>
+          </li>
+          <li class="step">
+            <span class="journey__number" aria-hidden="true">02</span>
+            <div class="journey__copy"><h4>Фотопротокол</h4><p>Делаем фотографии до и после чистки, чтобы вы могли сравнить состояние зубов.</p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="journey__group">
+        <img class="journey__photo" src="img/clinic-equipment-480.webp"
+          srcset="img/clinic-equipment-480.webp 480w, img/clinic-equipment-800.webp 800w"
+          sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 900px) 33vw, 360px"
+          width="800" height="533" loading="lazy" decoding="async" alt="Оборудование в стоматологическом кабинете «Эльбруса»">
+        <h3 class="journey__phase">Очищение и полировка</h3>
+        <ol class="steps journey" role="list" start="3">
+          <li class="step">
+            <span class="journey__number" aria-hidden="true">03</span>
+            <div class="journey__copy"><h4>Ультразвуковая чистка</h4><p>Удаляем зубной камень, в том числе в труднодоступных участках.</p></div>
+          </li>
+          <li class="step">
+            <span class="journey__number" aria-hidden="true">04</span>
+            <div class="journey__copy"><h4>Air Flow</h4><p>Смесью воздуха, воды и специального порошка удаляем мягкий налёт и пигментацию от кофе, чая, табака и продуктов питания.</p></div>
+          </li>
+          <li class="step">
+            <span class="journey__number" aria-hidden="true">05</span>
+            <div class="journey__copy"><h4>Полировка зубов</h4><p>Делаем поверхность зубов более гладкой, чтобы на ней меньше задерживался налёт.</p></div>
+          </li>
+        </ol>
+      </div>
+      <div class="journey__group">
+        <div class="photo-placeholder journey__photo">Фото консультации по уходу</div>
+        <h3 class="journey__phase">Завершение и уход</h3>
+        <ol class="steps journey" role="list" start="6">
+          <li class="step">
+            <span class="journey__number" aria-hidden="true">06</span>
+            <div class="journey__copy"><h4>Минерализация эмали</h4><p>По показаниям наносим специальный состав для дополнительного ухода за эмалью.</p></div>
+          </li>
+          <li class="step">
+            <span class="journey__number" aria-hidden="true">07</span>
+            <div class="journey__copy"><h4>Индивидуальный урок гигиены</h4><p>Покажем, как чистить зубы, и подберём щётку, пасту и дополнительные средства ухода с учётом ваших особенностей.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <a class="btn btn--lg btn--light section-action" href="#hygiene-booking">Записаться на чистку</a>
   </div>
 </section>
 
 <section class="sec" id="results" aria-labelledby="results-title" hidden>
-  <div class="wrap">
+  <div class="wrap results__layout">
     <h2 class="sec__title" id="results-title">До / После профессиональной гигиены</h2>
-    <div class="results__grid"></div>
-    <p class="sec__sub">Реальные результаты профессиональной гигиены в нашей клинике. Каждый случай индивидуален, результат зависит от исходного состояния зубов и дёсен.</p>
+    <div class="results__slides" id="results-slides"></div>
+    <p class="sec__sub" id="results-caption">Реальные результаты профессиональной гигиены в нашей клинике. Каждый случай индивидуален, результат зависит от исходного состояния зубов и дёсен.</p>
     <template id="comparison-template">
       <figure class="comparison">
-        <img class="comparison__photo comparison__after" alt="Зубы после профессиональной гигиены" loading="lazy" decoding="async">
-        <img class="comparison__photo comparison__before" alt="Зубы до профессиональной гигиены" loading="lazy" decoding="async">
+        <div class="comparison__photo comparison__after photo-placeholder"></div>
+        <div class="comparison__photo comparison__before photo-placeholder"></div>
         <span class="comparison__tag comparison__tag--before" aria-hidden="true">До</span>
         <span class="comparison__tag comparison__tag--after" aria-hidden="true">После</span>
         <span class="comparison__divider" aria-hidden="true"></span>
-        <span class="comparison__handle" aria-hidden="true">↔</span>
-        <input class="comparison__range" type="range" min="0" max="100" step="1" value="50">
+        <span class="comparison__handle" aria-hidden="true"></span>
+        <input class="comparison__range" type="range" min="0" max="100" step="any" value="0" aria-label="Сравнить вид до и после" aria-describedby="results-caption">
       </figure>
     </template>
   </div>
 </section>
 
-<section class="sec section--sky" id="about" aria-labelledby="about-title">
+<section class="sec section--beige" id="about" aria-labelledby="about-title">
   <div class="wrap clinic">
     <h2 class="sec__title" id="about-title">Почему «Эльбрус»</h2>
-    <img class="clinic__photo" src="img/clinic-interior.jpg"
-      srcset="img/clinic-interior-480.webp 480w, img/clinic-interior-800.webp 800w, img/clinic-interior-1200.webp 1200w"
-      sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 980px) calc(50vw - 32px), (max-width: 1280px) calc(50vw - 44px), 596px"
-      width="1200" height="799" loading="lazy" decoding="async" alt="Стоматологический кабинет клиники «Эльбрус»">
-    <ul class="clinic__points">
-      <li><h3>Комплексный подход</h3><p>Проводим профессиональную гигиену в семь этапов.</p></li>
+    <div class="clinic__gallery" data-carousel aria-label="Фотографии клиники">
+      <div id="clinic-slides" data-slides>
+        <figure>
+          <img class="clinic__photo" src="img/clinic-reception-800.webp"
+            srcset="img/clinic-reception-480.webp 480w, img/clinic-reception-800.webp 800w, img/clinic-reception-1200.webp 1200w"
+            sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 55vw, 682px"
+            width="1200" height="800" loading="lazy" decoding="async" alt="Зона ресепшена стоматологии «Эльбрус»">
+          <figcaption>Ресепшен</figcaption>
+        </figure>
+        <figure hidden>
+          <img class="clinic__photo" src="img/clinic-interior-800.webp"
+            srcset="img/clinic-interior-480.webp 480w, img/clinic-interior-800.webp 800w, img/clinic-interior-1200.webp 1200w"
+            sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 55vw, 682px"
+            width="1200" height="800" loading="lazy" decoding="async" alt="Стоматологический кабинет клиники">
+          <figcaption>Кабинет</figcaption>
+        </figure>
+        <figure hidden>
+          <img class="clinic__photo" src="img/clinic-equipment-800.webp"
+            srcset="img/clinic-equipment-480.webp 480w, img/clinic-equipment-800.webp 800w"
+            sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 55vw, 682px"
+            width="800" height="533" loading="lazy" decoding="async" alt="Стоматологическое оборудование в кабинете">
+          <figcaption>Оборудование</figcaption>
+        </figure>
+        <figure hidden>
+          <img class="clinic__photo" src="img/hero-original-800.webp"
+            srcset="img/hero-original-480.webp 480w, img/hero-original-800.webp 800w, img/hero-original-1280.webp 1280w"
+            sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 55vw, 682px"
+            width="1280" height="854" loading="lazy" decoding="async" alt="Специалист клиники показывает пациенту снимок на мониторе">
+          <figcaption>Специалист на консультации</figcaption>
+        </figure>
+      </div>
+      <div class="carousel__controls" data-carousel-controls hidden>
+        <button class="carousel__button" type="button" data-prev aria-label="Предыдущее фото" aria-controls="clinic-slides"></button>
+        <span class="carousel__position" data-position aria-live="polite"></span>
+        <button class="carousel__button" type="button" data-next aria-label="Следующее фото" aria-controls="clinic-slides"></button>
+      </div>
+    </div>
+    <ul class="clinic__points clinic__points--featured">
       <li><h3>Современные технологии</h3><p>Используем ультразвук и Air Flow для разных видов зубных отложений.</p></li>
       <li><h3>Контроль результата</h3><p>Индикация налёта и фотопротокол помогают оценить состояние зубов до и после чистки.</p></li>
-      <li><h3>Внимание к вашим особенностям</h3><p>Учитываем состояние зубов, дёсен и чувствительность пациента.</p></li>
+    </ul>
+    <ul class="clinic__points clinic__points--secondary">
+      <li><h3>Комплексный подход</h3><p>Проводим профессиональную гигиену в семь этапов.</p></li>
+      <li><h3>Индивидуальный подход</h3><p>Учитываем состояние зубов, дёсен и чувствительность пациента.</p></li>
       <li><h3>Стерильность инструментов</h3><p>Используем стерильные инструменты и соблюдаем протоколы обработки.</p></li>
       <li><h3>Рекомендации по уходу дома</h3><p>Объясняем, как ухаживать за зубами, и подбираем средства для ежедневного использования.</p></li>
     </ul>
+  </div>
+</section>
+
+<section class="sec specialist" id="hygiene-specialist" aria-labelledby="specialist-title">
+  <div class="wrap specialist__layout" data-carousel data-depth-carousel aria-labelledby="specialist-title">
+    <h2 class="sec__title" id="specialist-title">Наши специалисты</h2>
+    <div id="specialist-slides" data-slides>
+      <article class="specialist__card">
+        <img class="specialist__photo" src="img/morozova.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+        <div><h3>Морозова Валерия Павловна</h3><p class="specialist__role">Стоматологический гигиенист</p></div>
+      </article>
+      <article class="specialist__card" hidden>
+        <img class="specialist__photo" src="img/team-tazayan.webp" width="400" height="500" alt="" loading="lazy" decoding="async">
+        <div>
+          <h3>Тазаян Андрей Русланович</h3>
+          <p class="specialist__role">Хирург-имплантолог, ортопед · стаж более 10 лет</p>
+          <p class="specialist__bio">Ведёт имплантацию и протезирование лично, от первого снимка КТ до постоянного протеза.</p>
+        </div>
+      </article>
+      <article class="specialist__card" hidden>
+        <img class="specialist__photo" src="img/team-plaksina.webp" width="400" height="500" alt="" loading="lazy" decoding="async">
+        <div><h3>Плаксина Екатерина Алексеевна</h3><p class="specialist__role">Стоматолог-терапевт</p></div>
+      </article>
+      <article class="specialist__card" hidden>
+        <img class="specialist__photo" src="img/team-glugovskaya.webp" width="400" height="500" alt="" loading="lazy" decoding="async">
+        <div><h3>Глуговская Екатерина Максимовна</h3><p class="specialist__role">Терапевт-ортопед</p></div>
+      </article>
+      <article class="specialist__card" hidden>
+        <img class="specialist__photo" src="img/team-dimitrieva.webp" width="400" height="500" alt="" loading="lazy" decoding="async">
+        <div><h3>Димитриева Анастасия Дмитриевна</h3><p class="specialist__role">Ассистент врача-стоматолога</p></div>
+      </article>
+      <article class="specialist__card" hidden>
+        <img class="specialist__photo" src="img/team-popov.webp" width="400" height="500" alt="" loading="lazy" decoding="async">
+        <div><h3>Попов Никита Вадимович</h3><p class="specialist__role">Стоматолог-ортопед</p></div>
+      </article>
+    </div>
+    <div class="carousel__controls" data-carousel-controls hidden>
+      <button class="carousel__button" type="button" data-prev aria-label="Предыдущий специалист" aria-controls="specialist-slides"></button>
+      <span class="carousel__position" data-position aria-live="polite"></span>
+      <button class="carousel__button" type="button" data-next aria-label="Следующий специалист" aria-controls="specialist-slides"></button>
+    </div>
   </div>
 </section>
 
@@ -180,10 +328,10 @@
   </div>
 </section>
 
-<section class="sec section--sky hygiene-booking" id="hygiene-booking" aria-labelledby="hygiene-booking-title">
+<section class="sec section--beige hygiene-booking" id="hygiene-booking" aria-labelledby="hygiene-booking-title">
   <div class="wrap hygiene-booking__layout">
     <div class="hygiene-booking__intro">
-      <h2 class="sec__title" id="hygiene-booking-title">Запишитесь на профессиональную гигиену</h2>
+      <h2 class="sec__title" id="hygiene-booking-title">Запишитесь на гигиену в&nbsp;7&nbsp;этапов</h2>
       <p class="sec__sub">Оставьте контакты. Администратор перезвонит и подберёт удобное время приёма.</p>
       <p class="price-value">
         <strong>5&nbsp;500&nbsp;₽</strong>
