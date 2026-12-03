@@ -43,32 +43,67 @@ document.addEventListener("keydown", event => {
 // ---------- источник заявки ----------
 const campaignKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id", "yclid"];
 const campaignStorageKey = "elbrus.booking.campaign";
+const unsafeText = /[<>\u0000-\u001f\u007f]/u;
 
 function readCampaignParams(params) {
   const campaign = {};
   for (const key of campaignKeys) {
-    const value = params.get(key)?.trim();
-    if (value) campaign[key] = value;
+    const value = params.get(key);
+    if (value?.trim() && value.length <= 256 && !unsafeText.test(value)) campaign[key] = value.trim();
   }
   return campaign;
 }
 
-function getBookingCampaign() {
-  const current = readCampaignParams(new URLSearchParams(location.search));
+function getBookingCampaign(current) {
   try {
     // Новый размеченный переход заменяет кампанию целиком, чтобы метки не смешивались.
-    if (Object.keys(current).length) {
-      sessionStorage.setItem(campaignStorageKey, new URLSearchParams(current).toString());
-    } else {
-      return readCampaignParams(new URLSearchParams(sessionStorage.getItem(campaignStorageKey)));
+    const query = new URLSearchParams(location.search);
+    const tagged = campaignKeys.some(key => query.has(key));
+    const navigation = performance.getEntriesByType("navigation")[0]?.type;
+    const saved = sessionStorage.getItem(campaignStorageKey);
+    if (saved !== null && (!tagged || navigation === "reload" || navigation === "back_forward")) {
+      return readCampaignParams(new URLSearchParams(saved));
     }
+    if (tagged) sessionStorage.setItem(campaignStorageKey, new URLSearchParams(current).toString());
   } catch {
     // При недоступном хранилище метки текущего перехода всё равно попадут в заявку.
   }
   return current;
 }
 
-const bookingCampaign = getBookingCampaign();
+const landingCampaign = readCampaignParams(new URLSearchParams(location.search));
+const bookingCampaign = getBookingCampaign(landingCampaign);
+
+// Свободный текст кампании остаётся в заявке. В публичный URL попадают только известные
+// каналы и числовой идентификатор рекламного клика. Сохраняем рабочие якоря страницы.
+function startAnalytics() {
+  const page = new URL(location.pathname, location.origin);
+  if (/^(yandex|ya|direct|google|vk|telegram|organic)$/i.test(landingCampaign.utm_source || "")) {
+    page.searchParams.set("utm_source", landingCampaign.utm_source);
+  }
+  if (/^(cpc|ppc|organic|referral|social|email|display)$/i.test(landingCampaign.utm_medium || "")) {
+    page.searchParams.set("utm_medium", landingCampaign.utm_medium);
+  }
+  if (/^\d{1,32}$/.test(landingCampaign.yclid || "")) page.searchParams.set("yclid", landingCampaign.yclid);
+  if (document.getElementById(location.hash.slice(1))) page.hash = location.hash;
+  if (page.href !== location.href) {
+    history.replaceState(history.state, "", page);
+  }
+
+  window.ym = window.ym || function () { (window.ym.a ||= []).push(arguments); };
+  window.ym.l = Date.now();
+  window.ym(YM_ID, "init", {
+    url: page.origin + page.pathname + page.search,
+    referrer: document.referrer ? new URL(document.referrer).origin : "",
+    webvisor: false, clickmap: true, accurateTrackBounce: true, trackLinks: true,
+  });
+  for (const src of ["https://mc.yandex.ru/metrika/tag.js?id=" + YM_ID, "https://cdn.callibri.ru/callibri.js"]) {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    document.head.append(script);
+  }
+}
 
 // ---------- финальная запись ----------
 function normalizePhone(value) {
@@ -96,25 +131,30 @@ async function sendBooking(form, phone) {
     ...(source ? { "Источник обращения": source } : {}),
     _subject: "Заявка с сайта «Эльбрус»: " + form.dataset.form,
     _template: "table",
-    _captcha: "false",
+    _honey: form.elements._honey.value,
   };
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
   try {
     const response = await fetch(FORM_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(data),
-      signal: AbortSignal.timeout(15000),
+      signal: controller.signal,
+      redirect: "error",
     });
     if (!response.ok) return false;
     const result = await response.json();
     return result?.success === true || result?.success === "true";
   } catch {
     return false;
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
 function showFieldError(field, invalid) {
-  const message = document.getElementById(field.getAttribute("aria-describedby"));
+  const message = field.closest(".field, .form__consent").querySelector(".field__error");
   message.hidden = !invalid;
   if (invalid) field.setAttribute("aria-invalid", "true");
   else field.removeAttribute("aria-invalid");
@@ -128,8 +168,12 @@ const bookingButtonLabel = bookingButton.textContent;
 const bookingStatus = $(".form__status", booking);
 const bookingError = $(".form__err", booking);
 const bookingChecks = [
-  [bookingFields.name, () => /\p{L}/u.test(bookingFields.name.value)],
-  [bookingFields.phone, () => Boolean(normalizePhone(bookingFields.phone.value))],
+  [bookingFields.name, () => bookingFields.name.value.length <= bookingFields.name.maxLength &&
+    /^[\p{L}\p{M}]+(?:[ ’'ʼ.\p{Pd}]+[\p{L}\p{M}]+)*\.?$/u.test(bookingFields.name.value.trim())],
+  [bookingFields.phone, () => bookingFields.phone.value.length <= bookingFields.phone.maxLength &&
+    Boolean(normalizePhone(bookingFields.phone.value))],
+  [bookingFields.callTime, () => bookingFields.callTime.value.length <= bookingFields.callTime.maxLength &&
+    !unsafeText.test(bookingFields.callTime.value)],
   [bookingFields.agree, () => bookingFields.agree.checked],
 ];
 
@@ -139,9 +183,16 @@ bookingChecks.forEach(([field, check]) => {
   });
 });
 
+booking.addEventListener("input", () => {
+  if (!bookingStatus.classList.contains("form__ok")) return;
+  bookingStatus.classList.remove("form__ok");
+  bookingStatus.textContent = "";
+  bookingButton.disabled = false;
+});
+
 booking.addEventListener("submit", async event => {
   event.preventDefault();
-  if (bookingControls.disabled) return;
+  if (bookingButton.disabled || bookingControls.disabled || bookingFields._honey.value) return;
 
   bookingStatus.textContent = "";
   bookingStatus.classList.remove("form__ok");
@@ -174,6 +225,7 @@ booking.addEventListener("submit", async event => {
   }
 
   booking.reset();
+  bookingButton.disabled = true;
   bookingStatus.classList.add("form__ok");
   bookingStatus.textContent = "Заявка принята. Администратор позвонит, чтобы согласовать время чистки.";
   goal("form_sent");
@@ -214,7 +266,7 @@ if (approvedResultPairs.length) {
 }
 
 // ---------- появление блоков ----------
-const io = "IntersectionObserver" in window && !location.search.includes("shot") && new IntersectionObserver(es => es.forEach(en => {
+const io = "IntersectionObserver" in window && new IntersectionObserver(es => es.forEach(en => {
   if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
 }), { threshold: .12 });
 if (io) $$(".sec__title, .sec__sub, .step, .clinic__photo, .clinic__points li, .lead__card, .faq details").forEach((el, k) => {
@@ -222,3 +274,4 @@ if (io) $$(".sec__title, .sec__sub, .step, .clinic__photo, .clinic__points li, .
 });
 
 $("[data-year]").textContent = new Date().getFullYear();
+startAnalytics();

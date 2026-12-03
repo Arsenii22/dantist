@@ -3,20 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114179159', 'ym');
-
-    ym(114179159, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<!-- /Yandex.Metrika counter -->
-<!-- Callibri -->
-<script src="//cdn.callibri.ru/callibri.js" type="text/javascript" charset="utf-8" defer></script>
+<meta name="referrer" content="strict-origin">
 <title>Профессиональная гигиена зубов в Красноярске — «Эльбрус»</title>
 <meta name="description" content="Профессиональная гигиена зубов в Красноярске за 5 500 ₽. В клинике «Эльбрус» чистка в 7 этапов включает удаление зубного камня, Air Flow и полировку.">
 <link rel="preload" href="fonts/raleway-cyrillic-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -37,7 +24,7 @@
       <a class="nav__booking" href="#hygiene-booking">Записаться на чистку</a>
     </nav>
     <a class="header__phone" href="tel:+79131934433">+7 (913) 193-44-33</a>
-    <a class="btn btn--sm btn--light" href="#hygiene-booking">Записаться на чистку</a>
+    <a class="btn btn--sm" href="#hygiene-booking">Записаться на чистку</a>
     <button class="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="site-nav"><span></span></button>
   </div>
 </header>
@@ -60,10 +47,10 @@
         <a class="btn btn--lg btn--outline" href="#hygiene-steps">Узнать, что входит в 7 этапов</a>
       </div>
     </div>
-    <img class="hero__photo" src="img/hero.jpg"
-      srcset="img/hero-480.webp 480w, img/hero-800.webp 800w, img/hero-1280.webp 1280w"
+    <img class="hero__photo" src="img/clinic-interior.jpg"
+      srcset="img/clinic-interior-480.webp 480w, img/clinic-interior-800.webp 800w, img/clinic-interior-1200.webp 1200w"
       sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 980px) calc(50vw - 32px), (max-width: 1280px) calc(50vw - 46px), 594px"
-      width="1280" height="854" alt="Врач показывает пациенту снимок на экране" fetchpriority="high">
+      width="1200" height="799" alt="Кабинет стоматологии «Эльбрус»" fetchpriority="high">
     <p class="hero__notice">Есть противопоказания. Необходима консультация специалиста.</p>
   </div>
 </section>
@@ -84,7 +71,7 @@
   </div>
 </section>
 
-<section class="sec section--beige" id="benefits" aria-labelledby="benefits-title">
+<section class="sec section--sky" id="benefits" aria-labelledby="benefits-title">
   <div class="wrap">
     <h2 class="sec__title" id="benefits-title">Что получает пациент</h2>
     <ul class="steps hygiene-cards">
@@ -133,7 +120,7 @@
   </div>
 </section>
 
-<section class="sec section--beige" id="about" aria-labelledby="about-title">
+<section class="sec section--sky" id="about" aria-labelledby="about-title">
   <div class="wrap clinic">
     <h2 class="sec__title" id="about-title">Почему «Эльбрус»</h2>
     <img class="clinic__photo" src="img/clinic-interior.jpg"
@@ -193,7 +180,7 @@
   </div>
 </section>
 
-<section class="sec section--beige hygiene-booking" id="hygiene-booking" aria-labelledby="hygiene-booking-title">
+<section class="sec section--sky hygiene-booking" id="hygiene-booking" aria-labelledby="hygiene-booking-title">
   <div class="wrap hygiene-booking__layout">
     <div class="hygiene-booking__intro">
       <h2 class="sec__title" id="hygiene-booking-title">Запишитесь на профессиональную гигиену</h2>
@@ -208,22 +195,24 @@
         <li><a href="https://telegram.me/Elbrus_clinic" target="_blank" rel="noopener" data-contact-goal="telegram_click">Канал в Telegram</a></li>
       </ul>
     </div>
-    <form class="form lead__card" data-form="Запись на профессиональную гигиену" data-goal="form_hygiene" method="post">
+    <form class="form lead__card ym-hide-content ym-disable-submit" data-form="Запись на профессиональную гигиену" data-goal="form_hygiene" method="post">
       <fieldset class="form__controls" aria-label="Данные для записи">
+        <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="fields">
           <div class="field">
             <label for="booking-name">Ваше имя</label>
-            <input class="inp" id="booking-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="booking-name-error">
+            <input class="inp ym-disable-keys" id="booking-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="booking-name-error">
             <p class="field__error" id="booking-name-error" hidden>Укажите ваше имя.</p>
           </div>
           <div class="field">
             <label for="booking-phone">Номер телефона</label>
-            <input class="inp" id="booking-phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required aria-describedby="booking-phone-error">
+            <input class="inp ym-disable-keys" id="booking-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" required aria-describedby="booking-phone-error">
             <p class="field__error" id="booking-phone-error" hidden>Введите 10 цифр номера или добавьте +7 либо 8 в начале.</p>
           </div>
           <div class="field field--wide">
             <label for="booking-time">Удобное время для звонка</label>
-            <input class="inp" id="booking-time" name="callTime" maxlength="120" placeholder="Например, после 16:00" aria-describedby="booking-time-hint">
+            <input class="inp ym-disable-keys" id="booking-time" name="callTime" maxlength="120" placeholder="Например, после 16:00" aria-describedby="booking-time-hint booking-time-error">
+            <p class="field__error" id="booking-time-error" hidden>Укажите время обычным текстом, до 120 символов.</p>
             <p class="field__hint" id="booking-time-hint">По времени Красноярска. Необязательное поле.</p>
           </div>
         </div>

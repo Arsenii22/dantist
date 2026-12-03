@@ -1,0 +1,20 @@
+.env
+.env.*
+*.log
+*.tmp
+*.har
+node_modules/
+test-results/
+playwright-report/
+
+# Новые фотографии включаются в этот список после проверки разрешения на публикацию.
+/img/*
+!/img/clinic-interior.jpg
+!/img/clinic-interior-480.webp
+!/img/clinic-interior-800.webp
+!/img/clinic-interior-1200.webp
+!/img/logo.png
+!/img/logo-240.png
+!/img/popov.webp
+!/img/tazayan.webp
+!/img/step3.jpg
