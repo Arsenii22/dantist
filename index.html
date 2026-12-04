@@ -194,21 +194,29 @@
 <section class="sec" id="results" aria-labelledby="results-title" hidden>
   <div class="wrap results__layout">
     <h2 class="sec__title" id="results-title">До / После профессиональной гигиены</h2>
-    <div class="results__slides" id="results-slides"></div>
+    <div class="results__slides"></div>
     <p class="sec__sub" id="results-caption">Реальные результаты профессиональной гигиены в нашей клинике. Каждый случай индивидуален, результат зависит от исходного состояния зубов и дёсен.</p>
-    <template id="comparison-template">
-      <figure class="case">
-        <div class="case__media">
-          <div class="case__photo case__after photo-placeholder">Фото будет добавлено</div>
-          <div class="case__photo case__before photo-placeholder" hidden>Фото будет добавлено</div>
-          <span class="case__tag" aria-live="polite" hidden>После</span>
-          <button class="btn btn--light btn--sm case__toggle" type="button" hidden>Показать, как было</button>
-        </div>
-        <figcaption hidden></figcaption>
-      </figure>
-    </template>
   </div>
 </section>
+
+<section class="sec" id="treatment-results" aria-labelledby="treatment-results-title" hidden>
+  <div class="wrap results__layout">
+    <h2 class="sec__title" id="treatment-results-title">До и после стоматологического лечения</h2>
+    <div class="results__slides"></div>
+  </div>
+</section>
+
+<template id="comparison-template">
+  <figure class="case">
+    <div class="case__media">
+      <img class="case__photo case__after" alt="" width="880" height="660" loading="lazy" decoding="async">
+      <img class="case__photo case__before" alt="" width="880" height="660" loading="lazy" decoding="async">
+      <span class="case__tag" aria-live="polite">После</span>
+      <button class="btn btn--light btn--sm case__toggle" type="button">Показать, как было</button>
+    </div>
+    <figcaption hidden></figcaption>
+  </figure>
+</template>
 
 <section class="sec section--beige" id="about" aria-labelledby="about-title">
   <div class="wrap clinic">

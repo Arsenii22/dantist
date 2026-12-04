@@ -91,7 +91,6 @@ h1, h2, h3, p { margin: 0; }
   .btn--hero:hover { transform: translateY(-3px); }
   .btn--hero:active { transform: translateY(0); }
 }
-.photo-placeholder { display: grid; place-items: center; width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: inherit; background: var(--beige); color: var(--muted); font-size: 14px; font-weight: 650; text-align: center; line-height: 1.35; }
 .hero__notice { width: fit-content; max-width: 100%; margin-top: 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--beige); color: var(--muted); font-size: 14px; line-height: 1.35; }
 .hero__media { position: relative; isolation: isolate; }
 .hero__frame { aspect-ratio: 1; overflow: hidden; border-radius: 24px; background: var(--beige-strong); box-shadow: 0 32px 56px -36px rgb(37 36 34 / .5); }

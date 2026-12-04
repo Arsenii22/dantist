@@ -269,90 +269,71 @@ bookingButton.disabled = false;
 
 // ---------- фотографии до и после ----------
 const approvedResultPairs = [];
+const treatmentResultPairs = [
+  {
+    before: "img/treatment-3-before.webp",
+    after: "img/treatment-3-after.webp",
+    caption: "Восстановление зубов на обеих челюстях",
+  },
+  {
+    before: "img/treatment-2-before.webp",
+    after: "img/treatment-2-after.webp",
+    caption: "Восстановление передних зубов верхней челюсти",
+  },
+  {
+    before: "img/treatment-1-before.webp",
+    after: "img/treatment-1-after.webp",
+    caption: "Протез на трёх имплантах на верхней челюсти",
+  },
+];
 
-function renderResults(pairs) {
-  const results = $("#results");
-  const cases = $("#results-slides");
+function renderResults(section, pairs) {
+  const cases = $(".results__slides", section);
   const template = $("#comparison-template");
 
-  pairs.forEach((pair, index) => {
+  pairs.forEach(({ before, after, caption }, index) => {
     const card = template.content.cloneNode(true);
-    if (pair) {
-      const photos = {};
-      for (const [side, label] of [["before", "до"], ["after", "после"]]) {
-        const placeholder = $(`.case__${side}`, card);
-        const photo = document.createElement("img");
-        photo.className = placeholder.className.replace(" photo-placeholder", "");
-        photo.alt = `Снимок ${label}, случай ${index + 1}`;
-        photo.loading = "lazy";
-        photo.decoding = "async";
-        photo.src = pair[side];
-        photos[side] = photo;
-        placeholder.replaceWith(photo);
-      }
+    const figure = $(".case", card);
+    const beforePhoto = $(".case__before", card);
+    const afterPhoto = $(".case__after", card);
+    const toggle = $(".case__toggle", card);
+    const tag = $(".case__tag", card);
+    const description = $("figcaption", card);
 
-      const figure = $(".case", card);
-      const toggle = $(".case__toggle", card);
-      const tag = $(".case__tag", card);
-      const caption = $("figcaption", card);
-      if (pair.caption) {
-        caption.textContent = pair.caption;
-        caption.hidden = false;
-      }
+    beforePhoto.src = before;
+    beforePhoto.alt = `Снимок до, случай ${index + 1}`;
+    afterPhoto.src = after;
+    afterPhoto.alt = `Снимок после, случай ${index + 1}`;
 
-      function showBefore(before) {
-        figure.classList.toggle("is-before", before);
-        const label = before ? "Показать результат" : "Показать, как было";
-        toggle.textContent = label;
-        toggle.setAttribute("aria-label", `${label}, случай ${index + 1}`);
-        tag.textContent = before ? "До" : "После";
-        photos.before.setAttribute("aria-hidden", String(!before));
-        photos.after.setAttribute("aria-hidden", String(before));
-      }
-
-      showBefore(false);
-      toggle.addEventListener("click", () => showBefore(!figure.classList.contains("is-before")));
-      toggle.hidden = false;
-      tag.hidden = false;
+    if (caption) {
+      description.textContent = caption;
+      description.hidden = false;
     }
+
+    function showBefore(show) {
+      figure.classList.toggle("is-before", show);
+      const label = show ? "Показать результат" : "Показать, как было";
+      toggle.textContent = label;
+      toggle.setAttribute("aria-label", `${label}, случай ${index + 1}`);
+      tag.textContent = show ? "До" : "После";
+      beforePhoto.setAttribute("aria-hidden", String(!show));
+      afterPhoto.setAttribute("aria-hidden", String(show));
+    }
+
+    showBefore(false);
+    toggle.addEventListener("click", () => showBefore(!figure.classList.contains("is-before")));
     cases.append(card);
   });
 
-  results.hidden = false;
+  section.hidden = false;
 }
 
-const localPreview = location.protocol === "file:" ||
-  ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-
-function loadLocalResults() {
-  const source = document.createElement("script");
-  source.src = "local-preview/results.js";
-
-  function showLocalResults() {
-    const pairs = window.elbrusLocalResultPairs;
-    delete window.elbrusLocalResultPairs;
-    source.remove();
-
-    if (Array.isArray(pairs) && pairs.length) {
-      $("#results-title").textContent = "До и после стоматологического лечения";
-      $("#results-caption").hidden = true;
-      renderResults(pairs);
-    } else {
-      $("#results-caption").textContent = "Предпросмотр. Здесь появятся фотографии до и после профессиональной гигиены.";
-      renderResults(Array(3).fill(null));
-    }
-    if (location.hash === "#results") $("#results").scrollIntoView({ behavior: "instant" });
-  }
-
-  source.onload = showLocalResults;
-  source.onerror = showLocalResults;
-  document.head.append(source);
-}
-
+const treatmentResults = $("#treatment-results");
+renderResults(treatmentResults, treatmentResultPairs);
 if (approvedResultPairs.length) {
-  renderResults(approvedResultPairs);
-} else if (localPreview) {
-  loadLocalResults();
+  renderResults($("#results"), approvedResultPairs);
+} else if (location.hash === "#results") {
+  treatmentResults.scrollIntoView({ behavior: "instant" });
 }
 
 // ---------- галерея клиники ----------
