@@ -44,7 +44,7 @@
       </p>
       <p class="hero__duration">До 60 минут. Фактическое время зависит от состояния полости рта.</p>
       <div class="hero__actions">
-        <a class="btn btn--lg" href="#hygiene-booking">Записаться на чистку</a>
+        <a class="btn btn--lg btn--hero" href="#hygiene-booking">Записаться на чистку</a>
         <a class="btn btn--lg btn--outline" href="#hygiene-steps">Узнать, что входит в 7 этапов</a>
       </div>
       <p class="hero__notice">Есть противопоказания. Необходима консультация специалиста.</p>
@@ -56,8 +56,8 @@
           sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 44vw, 555px"
           width="1120" height="1400" alt="Улыбающийся мужчина в стоматологическом кресле" fetchpriority="high">
       </div>
-      <div class="hero__badge hero__badge--top"><strong>10+ лет</strong><span>опыта врачей</span></div>
-      <div class="hero__badge hero__badge--bottom"><strong>8000+</strong><span>проведённых имплантаций</span></div>
+      <div class="hero__badge hero__badge--top"><strong>7 этапов</strong><span>профессиональной гигиены</span></div>
+      <div class="hero__badge hero__badge--bottom"><strong>До и после</strong><span>фотопротокол</span></div>
     </div>
   </div>
 </section>
@@ -69,22 +69,34 @@
     <p class="sec__sub">Когда пора записаться на профессиональную гигиену?</p>
     <ul class="steps hygiene-cards" role="list">
       <li class="step">
-        <div class="photo-placeholder hygiene-cards__photo">Фото налёта у линии дёсен</div>
+        <img class="hygiene-cards__photo" src="img/hygiene-plaque-480.webp"
+          srcset="img/hygiene-plaque-480.webp 480w, img/hygiene-plaque-800.webp 800w"
+          sizes="(max-width: 640px) 45vw, (max-width: 980px) 46vw, 295px"
+          width="800" height="533" loading="lazy" decoding="async" alt="Зубной налёт у линии дёсен">
         <h3>Зубной налёт</h3>
         <p>Даже при ежедневной чистке в труднодоступных местах могут оставаться отложения.</p>
       </li>
       <li class="step">
-        <div class="photo-placeholder hygiene-cards__photo">Фото поверхностной пигментации</div>
+        <img class="hygiene-cards__photo" src="img/hygiene-pigmentation-480.webp"
+          srcset="img/hygiene-pigmentation-480.webp 480w, img/hygiene-pigmentation-800.webp 800w"
+          sizes="(max-width: 640px) 45vw, (max-width: 980px) 46vw, 295px"
+          width="800" height="533" loading="lazy" decoding="async" alt="Поверхностная пигментация на зубах">
         <h3>Потемнение зубов</h3>
         <p>Кофе, чай, табак и пищевые красители оставляют пигментированный налёт.</p>
       </li>
       <li class="step">
-        <div class="photo-placeholder hygiene-cards__photo">Фото дёсен при кровоточивости</div>
+        <img class="hygiene-cards__photo" src="img/hygiene-gums-480.webp"
+          srcset="img/hygiene-gums-480.webp 480w, img/hygiene-gums-800.webp 800w"
+          sizes="(max-width: 640px) 45vw, (max-width: 980px) 46vw, 295px"
+          width="800" height="533" loading="lazy" decoding="async" alt="Дёсны при кровоточивости">
         <h3>Кровоточивость дёсен</h3>
         <p>Может быть признаком воспаления, требующего осмотра стоматолога.</p>
       </li>
       <li class="step">
-        <div class="photo-placeholder hygiene-cards__photo">Фото твёрдых отложений</div>
+        <img class="hygiene-cards__photo" src="img/hygiene-tartar-480.webp"
+          srcset="img/hygiene-tartar-480.webp 480w, img/hygiene-tartar-800.webp 800w"
+          sizes="(max-width: 640px) 45vw, (max-width: 980px) 46vw, 295px"
+          width="800" height="533" loading="lazy" decoding="async" alt="Твёрдые зубные отложения">
         <h3>Зубной камень</h3>
         <p>Твёрдые отложения, которые невозможно полностью удалить обычной щёткой.</p>
       </li>
@@ -120,7 +132,10 @@
     </div>
     <div class="journey__groups">
       <div class="journey__group">
-        <div class="photo-placeholder journey__photo">Фото индикации налёта</div>
+        <img class="journey__photo" src="img/hygiene-diagnostics-480.webp"
+          srcset="img/hygiene-diagnostics-480.webp 480w, img/hygiene-diagnostics-800.webp 800w"
+          sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 900px) 33vw, 360px"
+          width="800" height="533" loading="lazy" decoding="async" alt="Специалист показывает зубной ряд на экране">
         <h3 class="journey__phase">Подготовка</h3>
         <ol class="steps journey" role="list">
           <li class="step">
@@ -155,7 +170,10 @@
         </ol>
       </div>
       <div class="journey__group">
-        <div class="photo-placeholder journey__photo">Фото консультации по уходу</div>
+        <img class="journey__photo journey__photo--consultation" src="img/hygiene-consultation-480.webp"
+          srcset="img/hygiene-consultation-480.webp 480w, img/hygiene-consultation-800.webp 800w"
+          sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 900px) 33vw, 360px"
+          width="800" height="1200" loading="lazy" decoding="async" alt="Консультация по уходу за зубами в кабинете">
         <h3 class="journey__phase">Завершение и уход</h3>
         <ol class="steps journey" role="list" start="6">
           <li class="step">
@@ -169,7 +187,7 @@
         </ol>
       </div>
     </div>
-    <a class="btn btn--lg btn--light section-action" href="#hygiene-booking">Записаться на чистку</a>
+    <a class="btn btn--lg btn--light section-action journey__booking" href="#hygiene-booking">Записаться на чистку</a>
   </div>
 </section>
 
@@ -179,14 +197,14 @@
     <div class="results__slides" id="results-slides"></div>
     <p class="sec__sub" id="results-caption">Реальные результаты профессиональной гигиены в нашей клинике. Каждый случай индивидуален, результат зависит от исходного состояния зубов и дёсен.</p>
     <template id="comparison-template">
-      <figure class="comparison">
-        <div class="comparison__photo comparison__after photo-placeholder"></div>
-        <div class="comparison__photo comparison__before photo-placeholder"></div>
-        <span class="comparison__tag comparison__tag--before" aria-hidden="true">До</span>
-        <span class="comparison__tag comparison__tag--after" aria-hidden="true">После</span>
-        <span class="comparison__divider" aria-hidden="true"></span>
-        <span class="comparison__handle" aria-hidden="true"></span>
-        <input class="comparison__range" type="range" min="0" max="100" step="any" value="0" aria-label="Сравнить вид до и после" aria-describedby="results-caption">
+      <figure class="case">
+        <div class="case__media">
+          <div class="case__photo case__after photo-placeholder">Фото будет добавлено</div>
+          <div class="case__photo case__before photo-placeholder" hidden>Фото будет добавлено</div>
+          <span class="case__tag" aria-live="polite" hidden>После</span>
+          <button class="btn btn--light btn--sm case__toggle" type="button" hidden>Показать, как было</button>
+        </div>
+        <figcaption hidden></figcaption>
       </figure>
     </template>
   </div>
@@ -195,35 +213,33 @@
 <section class="sec section--beige" id="about" aria-labelledby="about-title">
   <div class="wrap clinic">
     <h2 class="sec__title" id="about-title">Почему «Эльбрус»</h2>
-    <div class="clinic__gallery" data-carousel aria-label="Фотографии клиники">
-      <div id="clinic-slides" data-slides>
+    <div class="clinic__gallery" role="group" aria-label="Фотографии клиники">
+      <div id="clinic-slides">
         <figure>
-          <img class="clinic__photo" src="img/clinic-reception-800.webp"
-            srcset="img/clinic-reception-480.webp 480w, img/clinic-reception-800.webp 800w, img/clinic-reception-1200.webp 1200w"
-            sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 55vw, 682px"
-            width="1200" height="800" loading="lazy" decoding="async" alt="Зона ресепшена стоматологии «Эльбрус»">
-          <figcaption>Ресепшен</figcaption>
+          <div class="clinic__reception">
+            <img class="clinic__photo" src="img/clinic-reception-800.webp"
+              srcset="img/clinic-reception-480.webp 480w, img/clinic-reception-800.webp 800w, img/clinic-reception-1200.webp 1200w"
+              sizes="(max-width: 640px) 145vw, 1000px"
+              width="1200" height="800" loading="lazy" decoding="async" alt="Ресепшен и логотип стоматологии «Эльбрус»">
+          </div>
         </figure>
         <figure hidden>
           <img class="clinic__photo" src="img/clinic-interior-800.webp"
             srcset="img/clinic-interior-480.webp 480w, img/clinic-interior-800.webp 800w, img/clinic-interior-1200.webp 1200w"
             sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 55vw, 682px"
             width="1200" height="800" loading="lazy" decoding="async" alt="Стоматологический кабинет клиники">
-          <figcaption>Кабинет</figcaption>
         </figure>
         <figure hidden>
           <img class="clinic__photo" src="img/clinic-equipment-800.webp"
             srcset="img/clinic-equipment-480.webp 480w, img/clinic-equipment-800.webp 800w"
             sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 55vw, 682px"
             width="800" height="533" loading="lazy" decoding="async" alt="Стоматологическое оборудование в кабинете">
-          <figcaption>Оборудование</figcaption>
         </figure>
         <figure hidden>
           <img class="clinic__photo" src="img/hero-original-800.webp"
             srcset="img/hero-original-480.webp 480w, img/hero-original-800.webp 800w, img/hero-original-1280.webp 1280w"
             sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 55vw, 682px"
             width="1280" height="854" loading="lazy" decoding="async" alt="Специалист клиники показывает пациенту снимок на мониторе">
-          <figcaption>Специалист на консультации</figcaption>
         </figure>
       </div>
       <div class="carousel__controls" data-carousel-controls hidden>
@@ -246,43 +262,16 @@
 </section>
 
 <section class="sec specialist" id="hygiene-specialist" aria-labelledby="specialist-title">
-  <div class="wrap specialist__layout" data-carousel data-depth-carousel aria-labelledby="specialist-title">
-    <h2 class="sec__title" id="specialist-title">Наши специалисты</h2>
-    <div id="specialist-slides" data-slides>
-      <article class="specialist__card">
-        <img class="specialist__photo" src="img/morozova.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
-        <div><h3>Морозова Валерия Павловна</h3><p class="specialist__role">Стоматологический гигиенист</p></div>
-      </article>
-      <article class="specialist__card" hidden>
-        <img class="specialist__photo" src="img/team-tazayan.webp" width="400" height="500" alt="" loading="lazy" decoding="async">
-        <div>
-          <h3>Тазаян Андрей Русланович</h3>
-          <p class="specialist__role">Хирург-имплантолог, ортопед · стаж более 10 лет</p>
-          <p class="specialist__bio">Ведёт имплантацию и протезирование лично, от первого снимка КТ до постоянного протеза.</p>
-        </div>
-      </article>
-      <article class="specialist__card" hidden>
-        <img class="specialist__photo" src="img/team-plaksina.webp" width="400" height="500" alt="" loading="lazy" decoding="async">
-        <div><h3>Плаксина Екатерина Алексеевна</h3><p class="specialist__role">Стоматолог-терапевт</p></div>
-      </article>
-      <article class="specialist__card" hidden>
-        <img class="specialist__photo" src="img/team-glugovskaya.webp" width="400" height="500" alt="" loading="lazy" decoding="async">
-        <div><h3>Глуговская Екатерина Максимовна</h3><p class="specialist__role">Терапевт-ортопед</p></div>
-      </article>
-      <article class="specialist__card" hidden>
-        <img class="specialist__photo" src="img/team-dimitrieva.webp" width="400" height="500" alt="" loading="lazy" decoding="async">
-        <div><h3>Димитриева Анастасия Дмитриевна</h3><p class="specialist__role">Ассистент врача-стоматолога</p></div>
-      </article>
-      <article class="specialist__card" hidden>
-        <img class="specialist__photo" src="img/team-popov.webp" width="400" height="500" alt="" loading="lazy" decoding="async">
-        <div><h3>Попов Никита Вадимович</h3><p class="specialist__role">Стоматолог-ортопед</p></div>
-      </article>
-    </div>
-    <div class="carousel__controls" data-carousel-controls hidden>
-      <button class="carousel__button" type="button" data-prev aria-label="Предыдущий специалист" aria-controls="specialist-slides"></button>
-      <span class="carousel__position" data-position aria-live="polite"></span>
-      <button class="carousel__button" type="button" data-next aria-label="Следующий специалист" aria-controls="specialist-slides"></button>
-    </div>
+  <div class="wrap specialist__layout">
+    <h2 class="sec__title" id="specialist-title">Специалист по гигиене</h2>
+    <article class="specialist__card">
+      <img class="specialist__photo" src="img/morozova.webp" width="480" height="600" alt="" loading="lazy" decoding="async">
+      <div class="specialist__info">
+        <h3>Морозова Валерия Павловна</h3>
+        <p class="specialist__role">Стоматологический гигиенист</p>
+        <p class="specialist__bio">Занимается профилактическим уходом за зубами и дёснами. Проводит профессиональную чистку и даёт рекомендации по ежедневной гигиене.</p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -375,6 +364,14 @@
       <noscript><p class="form__err">Для отправки заявки включите JavaScript или <a href="tel:+79131934433">позвоните в клинику</a>.</p></noscript>
     </form>
   </div>
+  <dialog class="booking-dialog" id="booking-dialog" aria-labelledby="booking-dialog-title">
+    <div class="booking-dialog__panel">
+      <div class="booking-dialog__header">
+        <h2 class="sec__title" id="booking-dialog-title" tabindex="-1">Записаться на чистку</h2>
+        <button class="booking-dialog__close" type="button" aria-label="Закрыть окно записи"></button>
+      </div>
+    </div>
+  </dialog>
 </section>
 </main>
 
@@ -386,6 +383,13 @@
       <ul class="contacts">
         <li><span>Адрес</span>Красноярск, Краснодарская улица, 8</li>
         <li><span>Телефон</span><a href="tel:+79131934433">+7 (913) 193-44-33</a></li>
+        <li>
+          <span>Мессенджеры</span>
+          <div class="footer__messengers">
+            <a class="btn btn--sm" href="https://wa.me/79131934433" target="_blank" rel="noopener" data-contact-goal="whatsapp_click">WhatsApp</a>
+            <a class="btn btn--sm" href="https://telegram.me/Elbrus_clinic" target="_blank" rel="noopener" data-contact-goal="telegram_click">Канал в Telegram</a>
+          </div>
+        </li>
       </ul>
       <a class="btn btn--lg btn--light" href="#hygiene-booking">Записаться на чистку</a>
     </div>

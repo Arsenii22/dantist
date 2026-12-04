@@ -6,6 +6,7 @@
 node_modules/
 test-results/
 playwright-report/
+/local-preview/
 
 # Новые фотографии включаются в этот список после проверки разрешения на публикацию.
 /img/*
@@ -35,3 +36,15 @@ playwright-report/
 !/img/popov.webp
 !/img/tazayan.webp
 !/img/step3.jpg
+!/img/hygiene-plaque-480.webp
+!/img/hygiene-plaque-800.webp
+!/img/hygiene-pigmentation-480.webp
+!/img/hygiene-pigmentation-800.webp
+!/img/hygiene-gums-480.webp
+!/img/hygiene-gums-800.webp
+!/img/hygiene-tartar-480.webp
+!/img/hygiene-tartar-800.webp
+!/img/hygiene-diagnostics-480.webp
+!/img/hygiene-diagnostics-800.webp
+!/img/hygiene-consultation-480.webp
+!/img/hygiene-consultation-800.webp

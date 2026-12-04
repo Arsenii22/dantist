@@ -161,12 +161,43 @@ function showFieldError(field, invalid) {
 }
 
 const booking = $("#hygiene-booking form");
+const bookingHome = booking.parentElement;
+const bookingDialog = $("#booking-dialog");
+const dialogPanel = $(".booking-dialog__panel", bookingDialog);
 const bookingFields = booking.elements;
 const bookingControls = $(".form__controls", booking);
 const bookingButton = $('button[type="submit"]', booking);
 const bookingButtonLabel = bookingButton.textContent;
 const bookingStatus = $(".form__status", booking);
 const bookingError = $(".form__err", booking);
+let bookingTrigger;
+
+if (typeof bookingDialog.showModal === "function") {
+  $$('a[href="#hygiene-booking"]').forEach(link => {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.addEventListener("click", event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      bookingTrigger = link.closest(".nav") && getComputedStyle(burger).display !== "none" ? burger : link;
+      dialogPanel.append(booking);
+      bookingDialog.showModal();
+      $("#booking-dialog-title").focus({ preventScroll: true });
+    });
+  });
+
+  $(".booking-dialog__close", bookingDialog).addEventListener("click", () => bookingDialog.close());
+  let pressedBackdrop = false;
+  bookingDialog.addEventListener("pointerdown", event => { pressedBackdrop = event.target === bookingDialog; });
+  bookingDialog.addEventListener("click", event => {
+    if (pressedBackdrop && event.target === bookingDialog) bookingDialog.close();
+    pressedBackdrop = false;
+  });
+  bookingDialog.addEventListener("close", () => {
+    bookingHome.append(booking);
+    bookingTrigger?.focus({ preventScroll: true });
+  });
+}
+
 const bookingChecks = [
   [bookingFields.name, () => bookingFields.name.value.length <= bookingFields.name.maxLength &&
     /^[\p{L}\p{M}]+(?:[ ’'ʼ.\p{Pd}]+[\p{L}\p{M}]+)*\.?$/u.test(bookingFields.name.value.trim())],
@@ -209,6 +240,7 @@ booking.addEventListener("submit", async event => {
   }
 
   const phone = normalizePhone(bookingFields.phone.value);
+  const submittedInDialog = bookingDialog.open;
   bookingControls.disabled = true;
   bookingButton.textContent = "Отправляем заявку…";
   bookingStatus.textContent = "Отправляем заявку…";
@@ -220,7 +252,7 @@ booking.addEventListener("submit", async event => {
 
   if (!accepted) {
     bookingError.hidden = false;
-    bookingError.focus();
+    if (!submittedInDialog || bookingDialog.open) bookingError.focus();
     return;
   }
 
@@ -235,64 +267,55 @@ booking.addEventListener("submit", async event => {
 booking.noValidate = true;
 bookingButton.disabled = false;
 
-// ---------- сравнение результата ----------
+// ---------- фотографии до и после ----------
 const approvedResultPairs = [];
 
-function renderResults(previewResults) {
+function renderResults(pairs) {
   const results = $("#results");
-  const comparisons = $("#results-slides");
+  const cases = $("#results-slides");
   const template = $("#comparison-template");
-  const pairs = previewResults ? Array(3).fill(null) : approvedResultPairs;
-
-  if (previewResults) {
-    $("#results-caption").textContent = "Предпросмотр. Здесь появятся фотографии до и после профессиональной гигиены.";
-  }
 
   pairs.forEach((pair, index) => {
     const card = template.content.cloneNode(true);
-    const comparison = $(".comparison", card);
-    const range = $(".comparison__range", card);
-
     if (pair) {
-      for (const [side, alt] of [["before", "до"], ["after", "после"]]) {
-        const panel = $(`.comparison__${side}`, card);
+      const photos = {};
+      for (const [side, label] of [["before", "до"], ["after", "после"]]) {
+        const placeholder = $(`.case__${side}`, card);
         const photo = document.createElement("img");
-        photo.className = `comparison__photo comparison__${side}`;
-        photo.alt = `Зубы ${alt} профессиональной гигиены`;
+        photo.className = placeholder.className.replace(" photo-placeholder", "");
+        photo.alt = `Снимок ${label}, случай ${index + 1}`;
         photo.loading = "lazy";
         photo.decoding = "async";
         photo.src = pair[side];
-        panel.replaceWith(photo);
+        photos[side] = photo;
+        placeholder.replaceWith(photo);
       }
+
+      const figure = $(".case", card);
+      const toggle = $(".case__toggle", card);
+      const tag = $(".case__tag", card);
+      const caption = $("figcaption", card);
+      if (pair.caption) {
+        caption.textContent = pair.caption;
+        caption.hidden = false;
+      }
+
+      function showBefore(before) {
+        figure.classList.toggle("is-before", before);
+        const label = before ? "Показать результат" : "Показать, как было";
+        toggle.textContent = label;
+        toggle.setAttribute("aria-label", `${label}, случай ${index + 1}`);
+        tag.textContent = before ? "До" : "После";
+        photos.before.setAttribute("aria-hidden", String(!before));
+        photos.after.setAttribute("aria-hidden", String(before));
+      }
+
+      showBefore(false);
+      toggle.addEventListener("click", () => showBefore(!figure.classList.contains("is-before")));
+      toggle.hidden = false;
+      tag.hidden = false;
     }
-    range.setAttribute("aria-label", `Сравнить до и после, случай ${index + 1}`);
-
-    const update = () => {
-      const beforePercent = range.valueAsNumber;
-      comparison.style.setProperty("--split", `${beforePercent}%`);
-      const rounded = Math.round(beforePercent);
-      range.setAttribute("aria-valuetext", `До: ${rounded} %, после: ${100 - rounded} %`);
-    };
-
-    const moveDivider = event => {
-      const { left, width } = comparison.getBoundingClientRect();
-      range.valueAsNumber = Math.max(0, Math.min(100, (event.clientX - left) / width * 100));
-      update();
-    };
-
-    range.addEventListener("pointerdown", event => {
-      if (!event.isPrimary || event.button !== 0) return;
-      event.preventDefault();
-      range.focus({ preventScroll: true });
-      range.setPointerCapture(event.pointerId);
-      moveDivider(event);
-    });
-    range.addEventListener("pointermove", event => {
-      if (range.hasPointerCapture(event.pointerId)) moveDivider(event);
-    });
-    range.addEventListener("input", update);
-    update();
-    comparisons.append(card);
+    cases.append(card);
   });
 
   results.hidden = false;
@@ -301,65 +324,69 @@ function renderResults(previewResults) {
 const localPreview = location.protocol === "file:" ||
   ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
 
-if (approvedResultPairs.length || localPreview) {
-  renderResults(!approvedResultPairs.length);
+function loadLocalResults() {
+  const source = document.createElement("script");
+  source.src = "local-preview/results.js";
+
+  function showLocalResults() {
+    const pairs = window.elbrusLocalResultPairs;
+    delete window.elbrusLocalResultPairs;
+    source.remove();
+
+    if (Array.isArray(pairs) && pairs.length) {
+      $("#results-title").textContent = "До и после стоматологического лечения";
+      $("#results-caption").hidden = true;
+      renderResults(pairs);
+    } else {
+      $("#results-caption").textContent = "Предпросмотр. Здесь появятся фотографии до и после профессиональной гигиены.";
+      renderResults(Array(3).fill(null));
+    }
+    if (location.hash === "#results") $("#results").scrollIntoView({ behavior: "instant" });
+  }
+
+  source.onload = showLocalResults;
+  source.onerror = showLocalResults;
+  document.head.append(source);
 }
 
-// ---------- галереи ----------
-$$("[data-carousel]").forEach(carousel => {
-  const track = $("[data-slides]", carousel);
-  const slides = Array.from(track.children);
-  if (slides.length < 2) return;
+if (approvedResultPairs.length) {
+  renderResults(approvedResultPairs);
+} else if (localPreview) {
+  loadLocalResults();
+}
 
-  const controls = $("[data-carousel-controls]", carousel);
-  const position = $("[data-position]", controls);
-  const depth = carousel.hasAttribute("data-depth-carousel");
-  let current = 0;
+// ---------- галерея клиники ----------
+const clinicGallery = $(".clinic__gallery");
+const clinicTrack = $("#clinic-slides");
+const clinicSlides = Array.from(clinicTrack.children);
+const clinicControls = $("[data-carousel-controls]", clinicGallery);
+let clinicSlide = 0;
 
-  const show = index => {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
-      if (!depth) {
-        slide.hidden = i !== current;
-        return;
-      }
-      const distance = (i - current + slides.length) % slides.length;
-      const offset = distance > slides.length / 2 ? distance - slides.length : distance;
-      slide.dataset.offset = offset;
-      slide.style.setProperty("--offset", offset);
-      slide.setAttribute("aria-hidden", String(offset !== 0));
-    });
-    position.textContent = `${current + 1} / ${slides.length}`;
-  };
+function showClinicSlide(index) {
+  clinicSlides[clinicSlide].hidden = true;
+  clinicSlide = (index + clinicSlides.length) % clinicSlides.length;
+  clinicSlides[clinicSlide].hidden = false;
+  $("[data-position]", clinicControls).textContent = `${clinicSlide + 1} / ${clinicSlides.length}`;
+}
 
-  $("[data-prev]", controls).addEventListener("click", () => show(current - 1));
-  $("[data-next]", controls).addEventListener("click", () => show(current + 1));
-  show(0);
-  if (depth) {
-    track.dataset.ready = "";
-    slides.forEach(slide => { slide.hidden = false; });
-    carousel.addEventListener("keydown", event => {
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      event.preventDefault();
-      show(current + (event.key === "ArrowRight" ? 1 : -1));
-    });
+$("[data-prev]", clinicControls).addEventListener("click", () => showClinicSlide(clinicSlide - 1));
+$("[data-next]", clinicControls).addEventListener("click", () => showClinicSlide(clinicSlide + 1));
+showClinicSlide(0);
+clinicControls.hidden = false;
+
+let clinicTouchStart;
+clinicTrack.addEventListener("pointerdown", event => {
+  if (event.isPrimary && event.pointerType === "touch") clinicTouchStart = event;
+});
+clinicTrack.addEventListener("pointercancel", () => { clinicTouchStart = null; });
+clinicTrack.addEventListener("pointerup", event => {
+  if (clinicTouchStart?.pointerId !== event.pointerId) return;
+  const horizontal = event.clientX - clinicTouchStart.clientX;
+  const vertical = event.clientY - clinicTouchStart.clientY;
+  clinicTouchStart = null;
+  if (Math.abs(horizontal) > 40 && Math.abs(horizontal) > Math.abs(vertical)) {
+    showClinicSlide(clinicSlide + (horizontal < 0 ? 1 : -1));
   }
-  controls.hidden = false;
-
-  let touchStart;
-  track.addEventListener("pointerdown", event => {
-    if (event.isPrimary && event.pointerType === "touch") touchStart = event;
-  });
-  track.addEventListener("pointercancel", () => { touchStart = null; });
-  track.addEventListener("pointerup", event => {
-    if (touchStart?.pointerId !== event.pointerId) return;
-    const horizontal = event.clientX - touchStart.clientX;
-    const vertical = event.clientY - touchStart.clientY;
-    touchStart = null;
-    if (Math.abs(horizontal) > 40 && Math.abs(horizontal) > Math.abs(vertical)) {
-      show(current + (horizontal < 0 ? 1 : -1));
-    }
-  });
 });
 
 // ---------- движение первого экрана ----------
