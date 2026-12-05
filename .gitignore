@@ -26,6 +26,9 @@ playwright-report/
 !/img/hero-smile-480.webp
 !/img/hero-smile-768.webp
 !/img/hero-smile-1120.webp
+!/img/hero-smile-480.avif
+!/img/hero-smile-768.avif
+!/img/hero-smile-1120.avif
 !/img/team-tazayan.webp
 !/img/team-plaksina.webp
 !/img/team-glugovskaya.webp
@@ -33,6 +36,7 @@ playwright-report/
 !/img/team-popov.webp
 !/img/logo.png
 !/img/logo-240.png
+!/img/logo-240.webp
 !/img/popov.webp
 !/img/tazayan.webp
 !/img/step3.jpg

@@ -6,6 +6,9 @@
 <meta name="referrer" content="strict-origin">
 <title>Профессиональная гигиена зубов в Красноярске — «Эльбрус»</title>
 <meta name="description" content="Профессиональная гигиена зубов в Красноярске за 5 500 ₽. В клинике «Эльбрус» чистка в 7 этапов включает удаление зубного камня, Air Flow и полировку.">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high"
+  imagesrcset="img/hero-smile-480.avif 480w, img/hero-smile-768.avif 768w, img/hero-smile-1120.avif 1120w"
+  imagesizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 44vw, 555px">
 <link rel="preload" href="fonts/raleway-cyrillic-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -15,7 +18,7 @@
 <!-- ===== ХЕДЕР ===== -->
 <header class="header">
   <div class="wrap header__in">
-    <a class="logo" href="#top" aria-label="Стоматология «Эльбрус»"><img src="img/logo-240.png" alt="Эльбрус" width="120" height="56"></a>
+    <a class="logo" href="#top" aria-label="Стоматология «Эльбрус»"><img src="img/logo-240.webp" alt="Эльбрус" width="120" height="56"></a>
     <nav class="nav" id="site-nav" aria-label="Разделы">
       <a href="#hygiene-steps">7 этапов</a>
       <a href="#about">О клинике</a>
@@ -51,10 +54,15 @@
     </div>
     <div class="hero__media">
       <div class="hero__frame">
-        <img class="hero__photo" src="img/hero-smile-768.webp"
-          srcset="img/hero-smile-480.webp 480w, img/hero-smile-768.webp 768w, img/hero-smile-1120.webp 1120w"
-          sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 44vw, 555px"
-          width="1120" height="1400" alt="Улыбающийся мужчина в стоматологическом кресле" fetchpriority="high">
+        <picture>
+          <source type="image/avif"
+            srcset="img/hero-smile-480.avif 480w, img/hero-smile-768.avif 768w, img/hero-smile-1120.avif 1120w"
+            sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 44vw, 555px">
+          <img class="hero__photo" src="img/hero-smile-768.webp"
+            srcset="img/hero-smile-480.webp 480w, img/hero-smile-768.webp 768w, img/hero-smile-1120.webp 1120w"
+            sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1280px) 44vw, 555px"
+            width="1120" height="747" alt="Улыбающаяся женщина с зубной щёткой и моделью челюсти" fetchpriority="high">
+        </picture>
       </div>
       <div class="hero__badge hero__badge--top"><strong>7 этапов</strong><span>профессиональной гигиены</span></div>
       <div class="hero__badge hero__badge--bottom"><strong>До и после</strong><span>фотопротокол</span></div>
@@ -72,7 +80,7 @@
         <img class="hygiene-cards__photo" src="img/hygiene-plaque-480.webp"
           srcset="img/hygiene-plaque-480.webp 480w, img/hygiene-plaque-800.webp 800w"
           sizes="(max-width: 640px) 45vw, (max-width: 980px) 46vw, 295px"
-          width="800" height="534" loading="lazy" decoding="async" alt="Зубной налёт, окрашенный индикатором">
+          width="800" height="533" loading="lazy" decoding="async" fetchpriority="low" alt="Зубной налёт у линии дёсен">
         <h3>Зубной налёт</h3>
         <p>Даже при ежедневной чистке в труднодоступных местах могут оставаться отложения.</p>
       </li>
@@ -80,7 +88,7 @@
         <img class="hygiene-cards__photo" src="img/hygiene-pigmentation-480.webp"
           srcset="img/hygiene-pigmentation-480.webp 480w, img/hygiene-pigmentation-800.webp 800w"
           sizes="(max-width: 640px) 45vw, (max-width: 980px) 46vw, 295px"
-          width="800" height="534" loading="lazy" decoding="async" alt="Поверхностная пигментация на зубах">
+          width="800" height="534" loading="lazy" decoding="async" fetchpriority="low" alt="Поверхностная пигментация на зубах">
         <h3>Потемнение зубов</h3>
         <p>Кофе, чай, табак и пищевые красители оставляют пигментированный налёт.</p>
       </li>
@@ -88,7 +96,7 @@
         <img class="hygiene-cards__photo" src="img/hygiene-gums-480.webp"
           srcset="img/hygiene-gums-480.webp 480w, img/hygiene-gums-800.webp 800w"
           sizes="(max-width: 640px) 45vw, (max-width: 980px) 46vw, 295px"
-          width="800" height="534" loading="lazy" decoding="async" alt="Дёсны при кровоточивости">
+          width="800" height="534" loading="lazy" decoding="async" fetchpriority="low" alt="Дёсны при кровоточивости">
         <h3>Кровоточивость дёсен</h3>
         <p>Может быть признаком воспаления, требующего осмотра стоматолога.</p>
       </li>
@@ -96,7 +104,7 @@
         <img class="hygiene-cards__photo" src="img/hygiene-tartar-480.webp"
           srcset="img/hygiene-tartar-480.webp 480w, img/hygiene-tartar-800.webp 800w"
           sizes="(max-width: 640px) 45vw, (max-width: 980px) 46vw, 295px"
-          width="800" height="534" loading="lazy" decoding="async" alt="Твёрдые зубные отложения">
+          width="800" height="534" loading="lazy" decoding="async" fetchpriority="low" alt="Твёрдые зубные отложения">
         <h3>Зубной камень</h3>
         <p>Твёрдые отложения, которые невозможно полностью удалить обычной щёткой.</p>
       </li>
@@ -135,7 +143,7 @@
         <img class="journey__photo" src="img/hygiene-diagnostics-480.webp"
           srcset="img/hygiene-diagnostics-480.webp 480w, img/hygiene-diagnostics-800.webp 800w"
           sizes="(max-width: 640px) calc(100vw - 64px), (max-width: 900px) 33vw, 360px"
-          width="800" height="533" loading="lazy" decoding="async" alt="Специалист показывает зубной ряд на экране">
+          width="800" height="534" loading="lazy" decoding="async" alt="Стоматологическое кресло и оборудование в кабинете">
         <h3 class="journey__phase">Подготовка</h3>
         <ol class="steps journey" role="list">
           <li class="step">
@@ -406,7 +414,7 @@
     </div>
   </div>
   <div class="wrap footer__bottom">
-    <img src="img/logo-240.png" alt="Эльбрус" width="90" height="42" loading="lazy">
+    <img src="img/logo-240.webp" alt="Эльбрус" width="90" height="42" loading="lazy">
     <span>© <span data-year>2026</span> Стоматология «Эльбрус». Имеются противопоказания, необходима консультация специалиста.</span>
     <a href="https://elbrus-stom.ru/legal/privacy/" target="_blank" rel="noopener">Политика конфиденциальности</a>
   </div>
