@@ -268,18 +268,17 @@ booking.noValidate = true;
 bookingButton.disabled = false;
 
 // ---------- фотографии до и после ----------
-const approvedResultPairs = [];
+const approvedResultPairs = [
+  {
+    before: "img/hygiene-result-1-before.webp",
+    after: "img/hygiene-result-1-after.webp",
+  },
+  {
+    before: "img/hygiene-result-2-before.webp",
+    after: "img/hygiene-result-2-after.webp",
+  },
+];
 const treatmentResultPairs = [
-  {
-    before: "img/treatment-3-before.webp",
-    after: "img/treatment-3-after.webp",
-    caption: "Восстановление зубов на обеих челюстях",
-  },
-  {
-    before: "img/treatment-2-before.webp",
-    after: "img/treatment-2-after.webp",
-    caption: "Восстановление передних зубов верхней челюсти",
-  },
   {
     before: "img/treatment-1-before.webp",
     after: "img/treatment-1-after.webp",

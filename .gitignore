@@ -19,6 +19,9 @@ playwright-report/
 !/img/clinic-reception-1200.webp
 !/img/clinic-equipment-480.webp
 !/img/clinic-equipment-800.webp
+!/img/clinic-consultation-480.webp
+!/img/clinic-consultation-800.webp
+!/img/clinic-consultation-1200.webp
 !/img/morozova.webp
 !/img/hero-original-480.webp
 !/img/hero-original-800.webp
@@ -45,9 +48,13 @@ playwright-report/
 !/img/hygiene-pigmentation-480.webp
 !/img/hygiene-pigmentation-800.webp
 !/img/hygiene-gums-480.webp
-!/img/hygiene-gums-800.webp
+!/img/hygiene-gums-547.webp
 !/img/hygiene-tartar-480.webp
 !/img/hygiene-tartar-800.webp
+!/img/hygiene-result-1-before.webp
+!/img/hygiene-result-1-after.webp
+!/img/hygiene-result-2-before.webp
+!/img/hygiene-result-2-after.webp
 !/img/hygiene-diagnostics-480.webp
 !/img/hygiene-diagnostics-800.webp
 !/img/hygiene-consultation-480.webp
